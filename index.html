@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلاشيك - متجر الساعات الفاخرة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #FFD700;
+            --dark-gold: #FFA500;
+            --light-gold: #FFED4E;
+            --black: #000000;
+            --dark-gray: #0f0f0f;
+            --medium-gray: #1a1a1a;
+            --light-gray: #2d2d2d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Almarai', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animated {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: 
+                radial-gradient(ellipse at top right, rgba(255, 215, 0, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom left, rgba(255, 165, 0, 0.1) 0%, transparent 50%),
+                linear-gradient(180deg, #000 0%, #0a0a0a 50%, #000 100%);
+        }
+
+        .bg-animated::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent 0px,
+                    rgba(255, 215, 0, 0.03) 1px,
+                    transparent 2px,
+                    transparent 40px
+                ),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent 0px,
+                    rgba(255, 215, 0, 0.03) 1px,
+                    transparent 2px,
+                    transparent 40px
+                );
+            animation: grid-move 20s linear infinite;
+        }
+
+        @keyframes grid-move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(40px, 40px); }
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Glass Effect */
+        .glass {
+            background: rgba(15, 15, 15, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        /* Header Modern */
+        .header-modern {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 
+                0 4px 30px rgba(0, 0, 0, 0.5),
+                0 0 50px rgba(255, 215, 0, 0.1);
+        }
+
+        .logo-modern {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 900;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            letter-spacing: 2px;
+        }
+
+        /* Modern Buttons */
+        .btn-modern {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            font-weight: 700;
+            padding: 12px 32px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 4px 15px rgba(255, 215, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-modern:hover::before {
+            left: 100%;
+        }
+
+        .btn-modern:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 8px 25px rgba(255, 215, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Categories Modern */
+        .categories-modern {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .category-chip {
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            white-space: nowrap;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .category-chip:not(.active) {
+            background: rgba(45, 45, 45, 0.6);
+            color: #ccc;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .category-chip:not(.active):hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--gold);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .category-chip.active {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            font-weight: 800;
+            border-color: var(--gold);
+            box-shadow: 
+                0 4px 20px rgba(255, 215, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Product Card Modern */
+        .product-card-modern {
+            background: linear-gradient(145deg, rgba(26, 26, 26, 0.9), rgba(15, 15, 15, 0.9));
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .product-card-modern:hover::before {
+            opacity: 1;
+        }
+
+        .product-card-modern:hover {
+            transform: translateY(-12px);
+            border-color: var(--gold);
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.7),
+                0 0 40px rgba(255, 215, 0, 0.3),
+                inset 0 1px 0 rgba(255, 215, 0, 0.2);
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+        }
+
+        .product-image-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            pointer-events: none;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .product-card-modern:hover .product-img {
+            transform: scale(1.1);
+        }
+
+        /* Badge Modern */
+        .badge-modern {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.95), rgba(255, 165, 0, 0.95));
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 4px 15px rgba(255, 215, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            z-index: 2;
+            letter-spacing: 0.5px;
+        }
+
+        /* Favorite Button Modern */
+        .fav-btn-modern {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .fav-btn-modern:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: var(--gold);
+            transform: scale(1.15);
+        }
+
+        .fav-btn-modern.active {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-color: var(--gold);
+            animation: heartBeat 0.3s ease;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .fav-btn-modern svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: var(--gold);
+            stroke-width: 2;
+            transition: all 0.3s ease;
+        }
+
+        .fav-btn-modern.active svg {
+            fill: #000;
+            stroke: #000;
+        }
+
+        /* Product Info */
+        .product-info {
+            padding: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .product-title-modern {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .product-desc-modern {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-bottom: 16px;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price-modern {
+            font-size: 1.75rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Modal Modern */
+        .modal-modern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-modern.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border-radius: 30px;
+            max-width: 1000px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.8),
+                0 0 60px rgba(255, 215, 0, 0.2),
+                inset 0 1px 0 rgba(255, 215, 0, 0.1);
+            transform: scale(0.9) translateY(30px);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .modal-modern.active .modal-box {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .modal-close-btn:hover {
+            background: var(--gold);
+            transform: rotate(90deg);
+        }
+
+        .modal-close-btn svg {
+            stroke: var(--gold);
+            transition: stroke 0.3s ease;
+        }
+
+        .modal-close-btn:hover svg {
+            stroke: #000;
+        }
+
+        /* Admin Controls */
+        .admin-controls-modern {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .admin-btn-modern {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .admin-btn-edit-modern {
+            background: rgba(59, 130, 246, 0.9);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+        }
+
+        .admin-btn-edit-modern:hover {
+            background: #3b82f6;
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.5);
+        }
+
+        .admin-btn-delete-modern {
+            background: rgba(239, 68, 68, 0.9);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+        }
+
+        .admin-btn-delete-modern:hover {
+            background: #ef4444;
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.5);
+        }
+
+        /* Form Modern */
+        .form-modern {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 
+                0 10px 40px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 215, 0, 0.1);
+        }
+
+        .input-modern {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .input-modern:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(0, 0, 0, 0.7);
+            box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.1);
+        }
+
+        .input-modern::placeholder {
+            color: rgba(255, 215, 0, 0.4);
+        }
+
+        /* Footer Modern */
+        .footer-modern {
+            background: linear-gradient(to top, #000, #0f0f0f);
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 60px 20px 30px;
+            margin-top: 80px;
+        }
+
+        /* Social Media Links */
+        .social-link-modern {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(26, 26, 26, 0.8);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .social-link-modern:hover {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            border-color: var(--gold);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 
+                0 8px 25px rgba(255, 215, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .social-link-modern svg {
+            transition: transform 0.3s ease;
+        }
+
+        .social-link-modern:hover svg {
+            transform: scale(1.1);
+        }
+
+        /* Cart Button */
+        .cart-btn-modern {
+            position: relative;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(26, 26, 26, 0.8);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .cart-btn-modern:hover {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-color: var(--gold);
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+        }
+
+        .cart-btn-modern svg {
+            stroke: var(--gold);
+            transition: stroke 0.3s ease;
+        }
+
+        .cart-btn-modern:hover svg {
+            stroke: #000;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: -450px;
+            width: 450px;
+            height: 100vh;
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border-right: 2px solid rgba(255, 215, 0, 0.3);
+            z-index: 10000;
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 10px 0 50px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            left: 0;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-header {
+            padding: 24px;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-close-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cart-close-btn:hover {
+            background: var(--gold);
+            transform: rotate(90deg);
+        }
+
+        .cart-close-btn svg {
+            stroke: var(--gold);
+            transition: stroke 0.3s ease;
+        }
+
+        .cart-close-btn:hover svg {
+            stroke: #000;
+        }
+
+        .cart-items-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cart-item {
+            background: rgba(26, 26, 26, 0.6);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .cart-item:hover {
+            border-color: var(--gold);
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .cart-item-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .cart-item-price {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50px;
+            padding: 4px;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+
+        .quantity-btn:hover {
+            background: var(--gold);
+            color: #000;
+            transform: scale(1.1);
+        }
+
+        .quantity-number {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gold);
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .remove-item-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid #ef4444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .remove-item-btn:hover {
+            background: #ef4444;
+            transform: scale(1.1);
+        }
+
+        .remove-item-btn svg {
+            stroke: #ef4444;
+            transition: stroke 0.3s ease;
+        }
+
+        .remove-item-btn:hover svg {
+            stroke: #fff;
+        }
+
+        .cart-footer {
+            padding: 24px;
+            border-top: 2px solid rgba(255, 215, 0, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .cart-total-label {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .cart-total-price {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-cart-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            opacity: 0.5;
+        }
+
+        /* Add to Cart Button */
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            font-weight: 700;
+            padding: 12px 32px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .cart-sidebar {
+                width: 100%;
+                left: -100%;
+            }
+            
+            .cart-sidebar.active {
+                left: 0;
+            }
+        }
+
+        /* Empty State */
+        .empty-state-modern {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 24px;
+            opacity: 0.5;
+        }
+
+        /* Scrollbar Custom */
+        .modal-box::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .modal-box::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        .modal-box::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 4px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo-modern {
+                font-size: 1.5rem;
+            }
+            
+            .category-chip {
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+            
+            .product-image-wrapper {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animated"></div>
+
+    <!-- Content Wrapper -->
+    <div class="content-wrapper min-h-screen">
+        <!-- Header -->
+        <header class="header-modern sticky top-0 z-50">
+            <div class="container mx-auto px-4 py-4">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-4">
+                        <svg class="w-10 h-10" fill="none" stroke="url(#gradient)" viewBox="0 0 24 24" stroke-width="2.5" style="filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));">
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        <h1 class="logo-modern">كلاكشيك ClockChic</h1>
+                    </div>
+                    
+                    <div class="flex items-center gap-3">
+                        <button id="cartBtn" class="cart-btn-modern">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                            </svg>
+                            <span id="cartBadge" class="cart-badge hidden">0</span>
+                        </button>
+                        
+                        <a href="https://linktr.ee/ClockChic" target="_blank" class="btn-modern">
+                            تواصل معنا
+                        </a>
+                        
+                        <button id="adminBtn" class="btn-outline">
+                            إدارة
+                        </button>
+                        
+                        <button id="logoutBtn" class="hidden btn-outline" style="border-color: #ef4444; color: #ef4444;">
+                            تسجيل خروج
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Admin Login -->
+                <div id="adminLogin" class="mt-4 glass p-5 rounded-2xl hidden">
+                    <input type="password" id="adminPassword" placeholder="كلمة المرور (admin123)" class="input-modern max-w-xs">
+                    <button id="loginBtn" class="btn-modern mr-3 mt-3 md:mt-0">
+                        دخول
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Categories -->
+        <div class="categories-modern sticky top-20 z-40">
+            <div class="container mx-auto px-4">
+                <div id="categories" class="flex overflow-x-auto gap-3 py-5 scrollbar-hide">
+                    <!-- Categories will be added by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="container mx-auto px-4 py-12">
+            <!-- Admin Add Button -->
+            <div id="addBtnContainer" class="mb-8 hidden">
+                <button id="showAddFormBtn" class="btn-modern inline-flex items-center gap-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    إضافة منتج جديد
+                </button>
+            </div>
+
+            <!-- Add Product Form -->
+            <div id="addProductForm" class="form-modern mb-8 hidden">
+                <h3 class="text-2xl font-bold mb-6" style="color: var(--gold);">إضافة منتج جديد</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <input type="text" id="productName" placeholder="اسم المنتج" class="input-modern">
+                    <input type="text" id="productPrice" placeholder="السعر (جنيه)" class="input-modern">
+                    <select id="productCategory" class="input-modern">
+                        <option value="Sport">ساعات سبورت</option>
+                        <option value="Casual">ساعات كاجوال</option>
+                        <option value="Smart">ساعات سمارت</option>
+                        <option value="Classic">ساعات كلاسيك</option>
+                        <option value="Trendy">ساعات شبابي</option>
+                        <option value="Accessories">إكسسوارات ساعات</option>
+                    </select>
+                    <input type="text" id="productImage" placeholder="رابط الصورة" class="input-modern">
+                    <textarea id="productDescription" placeholder="الوصف" class="input-modern md:col-span-2" rows="3"></textarea>
+                </div>
+                <div class="flex gap-3 mt-6">
+                    <button id="saveProductBtn" class="btn-modern">
+                        حفظ
+                    </button>
+                    <button id="cancelAddBtn" class="btn-outline">
+                        إلغاء
+                    </button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Products will be added by JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state-modern hidden">
+                <svg class="empty-icon" fill="none" stroke="var(--gold)" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                </svg>
+                <p class="text-xl font-semibold" style="color: var(--gold);">
+                    لا توجد منتجات في هذا القسم
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer-modern">
+            <div class="container mx-auto px-4 text-center">
+                <h3 class="text-3xl font-bold mb-6 logo-modern">كلاشيك - وقتك بأناقة</h3>
+                <a href="https://linktr.ee/ClockChic" target="_blank" class="btn-modern inline-block">
+                    تواصل معنا الآن
+                </a>
+                
+                <!-- Social Media Links -->
+                <div class="flex justify-center items-center gap-4 mt-8">
+                    <a href="https://www.facebook.com/profile.php?id=61570112596004&mibextid=ZbWKwL" target="_blank" class="social-link-modern" title="Facebook">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    
+                    <a href="https://www.instagram.com/b5k.a" target="_blank" class="social-link-modern" title="Instagram">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    
+                    <a href="https://www.tiktok.com/@b5k.a" target="_blank" class="social-link-modern" title="TikTok">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                        </svg>
+                    </a>
+                </div>
+                
+                <p class="mt-8 font-medium" style="color: var(--gold); opacity: 0.7;">© 2024 كلاشيك. جميع الحقوق محفوظة</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2 class="text-2xl font-bold" style="color: var(--gold);">
+                🛒 سلة المشتريات
+            </h2>
+            <button class="cart-close-btn" onclick="closeCart()">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="cartItemsContainer" class="cart-items-container">
+            <!-- Cart items will be inserted here -->
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span class="cart-total-label">الإجمالي:</span>
+                <span id="cartTotalPrice" class="cart-total-price">0 جنيه</span>
+            </div>
+            <button id="checkoutBtn" class="btn-modern w-full text-lg">
+                إتمام الطلب عبر واتساب 📱
+            </button>
+            <button id="clearCartBtn" class="btn-outline w-full mt-3">
+                إفراغ السلة
+            </button>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal-modern">
+        <div class="modal-box">
+            <button class="modal-close-btn" onclick="closeProductModal()">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            
+            <div id="modalBody" class="p-8">
+                <!-- Modal content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let products = [];
+        let favorites = [];
+        let cart = [];
+        let isAdmin = false;
+        let selectedCategory = 'الكل';
+
+        const categories = [
+            { id: 'الكل', name: 'الكل', icon: '🏠' },
+            { id: 'المفضلة', name: 'المفضلة', icon: '❤️' },
+            { id: 'Sport', name: 'سبورت', icon: '⚽' },
+            { id: 'Casual', name: 'كاجوال', icon: '👔' },
+            { id: 'Smart', name: 'سمارت', icon: '📱' },
+            { id: 'Classic', name: 'كلاسيك', icon: '⌚' },
+            { id: 'Trendy', name: 'شبابي', icon: '🎨' },
+            { id: 'Accessories', name: 'إكسسوارات', icon: '💍' }
+        ];
+
+        // Initialize
+        function init() {
+            loadProducts();
+            loadFavorites();
+            loadCart();
+            renderCategories();
+            renderProducts();
+            setupEventListeners();
+            updateCartBadge();
+        }
+
+        // Load products from localStorage
+        function loadProducts() {
+            const saved = localStorage.getItem('clockchic_products');
+            if (saved) {
+                products = JSON.parse(saved);
+            } else {
+                products = [
+                    {
+                        id: 1,
+                        name: 'ساعة رياضية برو',
+                        price: '1200',
+                        category: 'Sport',
+                        image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400',
+                        description: 'ساعة رياضية عالية الجودة مقاومة للماء بتصميم عصري وأنيق. مثالية للرياضيين والمغامرين.'
+                    },
+                    {
+                        id: 2,
+                        name: 'ساعة ذكية X5',
+                        price: '2500',
+                        category: 'Smart',
+                        image: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400',
+                        description: 'ساعة ذكية بمواصفات عالية وشاشة AMOLED، تتبع اللياقة البدنية، إشعارات ذكية، ومقاومة للماء.'
+                    },
+                    {
+                        id: 3,
+                        name: 'ساعة كلاسيك فاخرة',
+                        price: '3500',
+                        category: 'Classic',
+                        image: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=400',
+                        description: 'تصميم كلاسيكي أنيق للمناسبات الرسمية. صناعة يدوية فاخرة بحزام جلد طبيعي وميكانيزم سويسري.'
+                    }
+                ];
+                saveProducts();
+            }
+        }
+
+        // Load favorites from localStorage
+        function loadFavorites() {
+            const saved = localStorage.getItem('clockchic_favorites');
+            if (saved) {
+                favorites = JSON.parse(saved);
+            }
+        }
+
+        // Save products to localStorage
+        function saveProducts() {
+            localStorage.setItem('clockchic_products', JSON.stringify(products));
+        }
+
+        // Save favorites to localStorage
+        function saveFavorites() {
+            localStorage.setItem('clockchic_favorites', JSON.stringify(favorites));
+        }
+
+        // Load cart from localStorage
+        function loadCart() {
+            const saved = localStorage.getItem('clockchic_cart');
+            if (saved) {
+                cart = JSON.parse(saved);
+            }
+        }
+
+        // Save cart to localStorage
+        function saveCart() {
+            localStorage.setItem('clockchic_cart', JSON.stringify(cart));
+        }
+
+        // Add to cart
+        function addToCart(productId, event) {
+            if (event) event.stopPropagation();
+            
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+
+            saveCart();
+            updateCartBadge();
+            renderCart();
+            
+            // Show success animation
+            showAddedToCartAnimation();
+        }
+
+        // Show added to cart animation
+        function showAddedToCartAnimation() {
+            const badge = document.getElementById('cartBadge');
+            badge.style.animation = 'none';
+            setTimeout(() => {
+                badge.style.animation = 'pulse 0.5s ease';
+            }, 10);
+        }
+
+        // Update cart badge
+        function updateCartBadge() {
+            const badge = document.getElementById('cartBadge');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            if (totalItems > 0) {
+                badge.textContent = totalItems;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // Open cart
+        function openCart() {
+            document.getElementById('cartSidebar').classList.add('active');
+            document.getElementById('cartOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            renderCart();
+        }
+
+        // Close cart
+        function closeCart() {
+            document.getElementById('cartSidebar').classList.remove('active');
+            document.getElementById('cartOverlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Render cart
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            const totalPrice = document.getElementById('cartTotalPrice');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <svg class="empty-cart-icon" fill="none" stroke="var(--gold)" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <p class="text-xl font-semibold" style="color: var(--gold);">السلة فارغة</p>
+                        <p class="text-sm mt-2" style="color: #aaa;">أضف بعض المنتجات الرائعة</p>
+                    </div>
+                `;
+                totalPrice.textContent = '0 جنيه';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map(item => {
+                const itemTotal = parseInt(item.price) * item.quantity;
+                total += itemTotal;
+                
+                return `
+                    <div class="cart-item">
+                        <div class="flex gap-4">
+                            <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                            <div class="flex-1">
+                                <div class="cart-item-name">${item.name}</div>
+                                <div class="cart-item-price">${item.price} جنيه</div>
+                                <div class="flex items-center justify-between mt-3">
+                                    <div class="quantity-controls">
+                                        <button class="quantity-btn" onclick="decreaseQuantity(${item.id})">−</button>
+                                        <span class="quantity-number">${item.quantity}</span>
+                                        <button class="quantity-btn" onclick="increaseQuantity(${item.id})">+</button>
+                                    </div>
+                                    <button class="remove-item-btn" onclick="removeFromCart(${item.id})">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-left mt-2" style="color: var(--gold); font-weight: 700;">
+                            الإجمالي: ${itemTotal.toLocaleString()} جنيه
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalPrice.textContent = total.toLocaleString() + ' جنيه';
+        }
+
+        // Increase quantity
+        function increaseQuantity(productId) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity++;
+                saveCart();
+                updateCartBadge();
+                renderCart();
+            }
+        }
+
+        // Decrease quantity
+        function decreaseQuantity(productId) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                if (item.quantity > 1) {
+                    item.quantity--;
+                } else {
+                    removeFromCart(productId);
+                    return;
+                }
+                saveCart();
+                updateCartBadge();
+                renderCart();
+            }
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            updateCartBadge();
+            renderCart();
+        }
+
+        // Clear cart
+        function clearCart() {
+            if (cart.length === 0) return;
+            
+            if (confirm('هل أنت متأكد من إفراغ السلة؟')) {
+                cart = [];
+                saveCart();
+                updateCartBadge();
+                renderCart();
+            }
+        }
+
+        // Checkout via WhatsApp
+        function checkout() {
+            if (cart.length === 0) {
+                alert('السلة فارغة!');
+                return;
+            }
+
+            let message = 'السلام عليكم، أريد طلب المنتجات التالية:%0A%0A';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const itemTotal = parseInt(item.price) * item.quantity;
+                total += itemTotal;
+                message += `${index + 1}. ${item.name}%0A`;
+                message += `   الكمية: ${item.quantity}%0A`;
+                message += `   السعر: ${item.price} جنيه%0A`;
+                message += `   الإجمالي: ${itemTotal} جنيه%0A%0A`;
+            });
+
+            message += `الإجمالي الكلي: ${total} جنيه`;
+
+            window.open(`https://wa.me/201000045821?text=${message}`, '_blank');
+        }
+
+        // Toggle favorite
+        function toggleFavorite(productId, event) {
+            event.stopPropagation();
+            const index = favorites.indexOf(productId);
+            if (index > -1) {
+                favorites.splice(index, 1);
+            } else {
+                favorites.push(productId);
+            }
+            saveFavorites();
+            renderProducts();
+            updateCategoryBadge();
+        }
+
+        // Update category badge
+        function updateCategoryBadge() {
+            const favCategory = categories.find(c => c.id === 'المفضلة');
+            if (favCategory) {
+                renderCategories();
+            }
+        }
+
+        // Render categories
+        function renderCategories() {
+            const container = document.getElementById('categories');
+            container.innerHTML = categories.map(cat => {
+                const count = cat.id === 'المفضلة' ? favorites.length : '';
+                return `
+                    <button onclick="selectCategory('${cat.id}')" class="category-chip ${selectedCategory === cat.id ? 'active' : ''}">
+                        <span>${cat.icon}</span>
+                        <span class="mr-2">${cat.name}</span>
+                        ${count ? `<span class="mr-1 px-2 py-0.5 rounded-full text-xs font-bold" style="background: ${selectedCategory === cat.id ? '#000' : 'rgba(255, 215, 0, 0.2)'}; color: ${selectedCategory === cat.id ? 'var(--gold)' : 'var(--gold)'};">${count}</span>` : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Select category
+        function selectCategory(categoryId) {
+            selectedCategory = categoryId;
+            renderCategories();
+            renderProducts();
+        }
+
+        // Open product modal
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const isFavorite = favorites.includes(productId);
+            
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="relative">
+                        <img src="${product.image}" alt="${product.name}" class="w-full rounded-2xl shadow-2xl" style="border: 2px solid rgba(255, 215, 0, 0.3);">
+                        <button onclick="toggleFavorite(${productId}, event); openProductModal(${productId})" class="fav-btn-modern ${isFavorite ? 'active' : ''}" style="position: absolute; top: 16px; left: 16px;">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div>
+                        <div class="badge-modern inline-block mb-4">
+                            ${categories.find(c => c.id === product.category)?.icon} ${categories.find(c => c.id === product.category)?.name}
+                        </div>
+                        <h2 class="product-title-modern text-4xl mb-4">${product.name}</h2>
+                        <p class="product-desc-modern mb-6" style="display: block; -webkit-line-clamp: unset;">${product.description}</p>
+                        <div class="product-price-modern text-5xl mb-8">${product.price} جنيه</div>
+                        
+                        <div class="space-y-4">
+                            <button onclick="addToCart(${productId}, event); event.stopPropagation();" class="add-to-cart-btn">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                                </svg>
+                                أضف للسلة
+                            </button>
+                            <a href="https://wa.me/201000045821" target="_blank" class="btn-modern block text-center w-full text-lg">
+                                اطلب الآن 🛒
+                            </a>
+                            <button onclick="toggleFavorite(${productId}, event); openProductModal(${productId})" class="btn-outline w-full">
+                                ${isFavorite ? '💛 إزالة من المفضلة' : '🤍 إضافة للمفضلة'}
+                            </button>
+                        </div>
+
+                        ${isAdmin ? `
+                            <div class="mt-8 pt-6" style="border-top: 1px solid rgba(255, 215, 0, 0.3);">
+                                <div class="flex gap-3">
+                                    <button onclick="editProduct(${productId}); closeProductModal();" class="flex-1 px-6 py-3 rounded-xl font-semibold" style="background: rgba(59, 130, 246, 0.9); color: #fff;">
+                                        تعديل
+                                    </button>
+                                    <button onclick="deleteProduct(${productId}); closeProductModal();" class="flex-1 px-6 py-3 rounded-xl font-semibold" style="background: rgba(239, 68, 68, 0.9); color: #fff;">
+                                        حذف
+                                    </button>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('productModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close product modal
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on overlay click
+        document.getElementById('productModal').addEventListener('click', (e) => {
+            if (e.target.id === 'productModal') {
+                closeProductModal();
+            }
+        });
+
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProductModal();
+            }
+        });
+
+        // Render products
+        function renderProducts() {
+            const container = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            
+            let filteredProducts = products;
+            
+            if (selectedCategory === 'المفضلة') {
+                filteredProducts = products.filter(p => favorites.includes(p.id));
+            } else if (selectedCategory !== 'الكل') {
+                filteredProducts = products.filter(p => p.category === selectedCategory);
+            }
+
+            if (filteredProducts.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            container.innerHTML = filteredProducts.map(product => {
+                const isFavorite = favorites.includes(product.id);
+                return `
+                    <div class="product-card-modern" onclick="openProductModal(${product.id})">
+                        <div class="product-image-wrapper">
+                            <img src="${product.image}" alt="${product.name}" class="product-img">
+                            <div class="badge-modern">
+                                ${categories.find(c => c.id === product.category)?.icon} ${categories.find(c => c.id === product.category)?.name}
+                            </div>
+                            <button onclick="toggleFavorite(${product.id}, event)" class="fav-btn-modern ${isFavorite ? 'active' : ''}">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                </svg>
+                            </button>
+                            ${isAdmin ? `
+                                <div class="admin-controls-modern">
+                                    <button onclick="event.stopPropagation(); editProduct(${product.id})" class="admin-btn-modern admin-btn-edit-modern">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                        </svg>
+                                    </button>
+                                    <button onclick="event.stopPropagation(); deleteProduct(${product.id})" class="admin-btn-modern admin-btn-delete-modern">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title-modern">${product.name}</h3>
+                            <p class="product-desc-modern">${product.description}</p>
+                            <div class="product-price-modern">${product.price} جنيه</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Cart button
+            document.getElementById('cartBtn').addEventListener('click', openCart);
+            
+            // Checkout button
+            document.getElementById('checkoutBtn').addEventListener('click', checkout);
+            
+            // Clear cart button
+            document.getElementById('clearCartBtn').addEventListener('click', clearCart);
+
+            document.getElementById('adminBtn').addEventListener('click', () => {
+                const loginDiv = document.getElementById('adminLogin');
+                loginDiv.classList.toggle('hidden');
+            });
+
+            document.getElementById('loginBtn').addEventListener('click', () => {
+                const password = document.getElementById('adminPassword').value;
+                if (password === 'Aq_1sw2de3fr4gt5') {
+                    isAdmin = true;
+                    document.getElementById('adminLogin').classList.add('hidden');
+                    document.getElementById('adminBtn').classList.add('hidden');
+                    document.getElementById('logoutBtn').classList.remove('hidden');
+                    document.getElementById('addBtnContainer').classList.remove('hidden');
+                    document.getElementById('adminPassword').value = '';
+                    renderProducts();
+                } else {
+                    alert('كلمة المرور غير صحيحة');
+                }
+            });
+
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                isAdmin = false;
+                document.getElementById('adminBtn').classList.remove('hidden');
+                document.getElementById('logoutBtn').classList.add('hidden');
+                document.getElementById('addBtnContainer').classList.add('hidden');
+                document.getElementById('addProductForm').classList.add('hidden');
+                renderProducts();
+            });
+
+            document.getElementById('showAddFormBtn').addEventListener('click', () => {
+                document.getElementById('addProductForm').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            document.getElementById('cancelAddBtn').addEventListener('click', () => {
+                document.getElementById('addProductForm').classList.add('hidden');
+                clearForm();
+            });
+
+            document.getElementById('saveProductBtn').addEventListener('click', addProduct);
+
+            document.getElementById('adminPassword').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    document.getElementById('loginBtn').click();
+                }
+            });
+        }
+
+        // Add product
+        function addProduct() {
+            const name = document.getElementById('productName').value;
+            const price = document.getElementById('productPrice').value;
+            const category = document.getElementById('productCategory').value;
+            const image = document.getElementById('productImage').value;
+            const description = document.getElementById('productDescription').value;
+
+            if (!name || !price || !image) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+
+            const product = {
+                id: Date.now(),
+                name,
+                price,
+                category,
+                image,
+                description
+            };
+
+            products.push(product);
+            saveProducts();
+            renderProducts();
+            document.getElementById('addProductForm').classList.add('hidden');
+            clearForm();
+        }
+
+        // Clear form
+        function clearForm() {
+            document.getElementById('productName').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productCategory').value = 'Sport';
+            document.getElementById('productImage').value = '';
+            document.getElementById('productDescription').value = '';
+        }
+
+        // Edit product
+        function editProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            const newName = prompt('اسم المنتج:', product.name);
+            if (newName === null) return;
+
+            const newPrice = prompt('السعر:', product.price);
+            if (newPrice === null) return;
+
+            const newImage = prompt('رابط الصورة:', product.image);
+            if (newImage === null) return;
+
+            const newDescription = prompt('الوصف:', product.description);
+            if (newDescription === null) return;
+
+            product.name = newName;
+            product.price = newPrice;
+            product.image = newImage;
+            product.description = newDescription;
+
+            saveProducts();
+            renderProducts();
+        }
+
+        // Delete product
+        function deleteProduct(id) {
+            if (confirm('هل أنت متأكد من حذف هذا المنتج؟')) {
+                products = products.filter(p => p.id !== id);
+                const favIndex = favorites.indexOf(id);
+                if (favIndex > -1) {
+                    favorites.splice(favIndex, 1);
+                    saveFavorites();
+                }
+                saveProducts();
+                renderProducts();
+                updateCategoryBadge();
+            }
+        }
+
+        // Initialize on page load
+        init();
+    </script>
+</body>
+</html>
